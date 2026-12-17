@@ -1,0 +1,41 @@
+:root {
+  --fg: #1d1d1f;
+  --muted: #6b6b70;
+  --line: #e2e2e6;
+  --bg: #fafafa;
+  --panel: #fff;
+  --accent: #1a73e8;
+  --warn: #b26a00;
+  --err: #c5221f;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+body { margin: 0; }
+header { padding: 20px 28px 8px; border-bottom: 1px solid var(--line); background: var(--panel); position: relative; }
+h1 { margin: 0; font-size: 22px; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+.sub { margin: 4px 0 12px; color: var(--muted); }
+.who { position: absolute; right: 28px; top: 24px; font-size: 14px; color: var(--muted); }
+main { padding: 20px 28px 60px; max-width: 1400px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.small { font-size: 13px; }
+.hint { color: var(--muted); font-size: 13px; }
+.button { display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; }
+.button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.button:disabled { opacity: .5; cursor: default; }
+.link { background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; font: inherit; }
+input[type=password], input[type=search] { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 14px; min-width: 260px; }
+#tokenForm { display: flex; gap: 8px; margin-top: 8px; }
+#tokenForm input { flex: 1; }
+.banner { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
+.banner.error { background: #fdecea; color: var(--err); }
+.warnings { color: var(--warn); font-size: 13px; padding-left: 18px; }
+.columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 16px; font-size: 14px; }
+.tablewrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 8px; }
+.tablewrap.short { max-height: 320px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { position: sticky; top: 0; background: #f3f3f5; font-weight: 600; }
+code { font-size: 12px; background: #f1f1f3; padding: 1px 4px; border-radius: 4px; }

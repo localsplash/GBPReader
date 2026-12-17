@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GBPReader</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>GBPReader</h1>
+    <p class="sub">Every Google Business Profile listing your account can see, with its phone numbers, as a CSV.</p>
+    <div id="who" class="who" hidden>
+      <span id="whoText"></span>
+      <button id="logout" class="link">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="error" class="banner error" hidden></div>
+
+    <!-- Step 1: sign in -->
+    <section id="signin" hidden>
+      <h2>1. Sign in</h2>
+      <div id="oauthBox">
+        <a class="button primary" href="/auth/google">Sign in with Google</a>
+        <p class="hint">Use the Google login that manages your agency account in Business Profile.</p>
+      </div>
+      <p id="oauthMissing" class="hint" hidden>
+        Google sign-in is not set up yet (no <code>GOOGLE_CLIENT_ID</code> / <code>GOOGLE_CLIENT_SECRET</code> in <code>.env</code>).
+        You can still paste an access token below. See the README.
+      </p>
+      <details id="tokenBox">
+        <summary>Or paste an OAuth access token</summary>
+        <p class="hint">
+          A token with the <code>https://www.googleapis.com/auth/business.manage</code> scope, for example from the
+          Google OAuth 2.0 Playground. It works for about an hour. Google's Business Profile APIs do not accept a plain API key for listing data.
+        </p>
+        <form id="tokenForm">
+          <input id="tokenInput" type="password" autocomplete="off" placeholder="ya29...." required>
+          <button class="button" type="submit">Use token</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Step 2: accounts and groups -->
+    <section id="accountsStep" hidden>
+      <h2>2. Accounts and location groups</h2>
+      <div class="row">
+        <button id="findAccounts" class="button">Find accounts</button>
+        <span id="accountsMsg" class="hint"></span>
+      </div>
+      <div id="accountsWrap" hidden>
+        <div class="row small">
+          Select:
+          <button class="link" data-select="groups">location groups</button> ·
+          <button class="link" data-select="all">all</button> ·
+          <button class="link" data-select="none">none</button>
+        </div>
+        <div class="tablewrap short">
+          <table id="accountsTable">
+            <thead><tr><th></th><th>Name</th><th>Type</th><th>ID</th><th>Under</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <ul id="accountWarnings" class="warnings"></ul>
+      </div>
+    </section>
+
+    <!-- Step 3: columns -->
+    <section id="columnsStep" hidden>
+      <h2>3. Columns</h2>
+      <div id="columnPicker" class="columns"></div>
+      <div class="row">
+        <button id="loadListings" class="button primary">Load listings</button>
+        <button id="stopLoad" class="button" hidden>Stop</button>
+        <span id="progress" class="hint"></span>
+      </div>
+      <ul id="loadWarnings" class="warnings"></ul>
+    </section>
+
+    <!-- Step 4: results -->
+    <section id="resultsStep" hidden>
+      <h2>4. Listings</h2>
+      <div class="row">
+        <button id="downloadCsv" class="button primary">Download CSV</button>
+        <label class="small"><input type="checkbox" id="onlyAdditional"> Only listings with an additional phone</label>
+        <input id="search" type="search" placeholder="Filter rows…">
+        <span id="resultCount" class="hint"></span>
+      </div>
+      <div class="tablewrap">
+        <table id="resultsTable"><thead></thead><tbody></tbody></table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
